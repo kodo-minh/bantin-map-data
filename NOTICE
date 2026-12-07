@@ -1,0 +1,25 @@
+NOTICE - nguồn và giấy phép của dữ liệu trong kho bantin-map-data
+
+1. Natural Earth (https://www.naturalearthdata.com)
+   Phạm vi công cộng (public domain). Dùng cho:
+   - vn34.geojson, jp47.geojson: ranh giới tỉnh, đã gộp (Việt Nam: 63 tỉnh cũ thành 34 tỉnh, thành),
+     đảo chiều vòng và đơn giản hóa để nhẹ.
+   - ne_admin1_lite.geojson: ranh giới tỉnh, bang cấp 1 của một số nước hay gặp trong tin, đã lọc và đơn giản hóa.
+   - ne_rivers_lite.geojson: một số sông lớn, đã lọc và đơn giản hóa.
+   Các tệp này là bản đã chỉnh sửa, không phải dữ liệu gốc của Natural Earth.
+
+2. world-atlas (https://github.com/topojson/world-atlas), giấy phép ISC
+   Tệp countries-50m.json là bản TopoJSON biên giới nước của world-atlas, dữ liệu gốc từ Natural Earth.
+
+3. Thư viện npm (không kèm trong kho, chỉ cài bằng npm): d3-geo, topojson-client, topojson-server, polylabel.
+   Giấy phép ISC. Xem package-lock.json để biết phiên bản đã khóa.
+
+4. thanglequoc/vietnamese-provinces-database v5.2.0 (https://github.com/thanglequoc/vietnamese-provinces-database), giấy phép MIT
+   Dữ liệu phường, xã Việt Nam sau sáp nhập 2025. Kho này KHÔNG chứa dữ liệu đó:
+   tác vụ tải trực tiếp từ kho gốc khi cần, chỉ dùng trong một lần chạy.
+
+Lưu ý về bản đồ:
+- Bản đồ chỉ để định vị nơi diễn ra tin, không phải tài liệu chính xác về ranh giới.
+- Ranh giới và tên gọi không thể hiện quan điểm về chủ quyền lãnh thổ
+  (ví dụ Natural Earth gán Crimea cho Nga).
+- Đơn giản hóa làm sai lệch ranh giới ở mức vài km.

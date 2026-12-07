@@ -82,9 +82,24 @@ function rewind(f) {
   if (g.type === "MultiPolygon") return { ...f, geometry: { type: "MultiPolygon", coordinates: g.coordinates.map(fix) } };
   return f;
 }
-function readFeatures(file) {
+// where (tùy chọn): {"admin":"China","name":"Guangdong"} — lọc theo từng khóa; "name" khớp name, name_en, name_vi hoặc gn_name (bỏ dấu, không phân biệt hoa thường)
+function readFeatures(file, where) {
   const j = JSON.parse(fs.readFileSync(file, "utf8"));
   let fs_ = j.type === "FeatureCollection" ? j.features : j.type === "Feature" ? [j] : [{ type: "Feature", properties: {}, geometry: j }];
+  if (where) {
+    const ok = (p, k, v) => {
+      const keys = k === "name" ? ["name", "name_en", "name_vi", "gn_name"] : [k];
+      const vs = (Array.isArray(v) ? v : [v]).map(strip);
+      return keys.some((kk) => p[kk] != null && vs.includes(strip(p[kk])));
+    };
+    const all = fs_;
+    fs_ = all.filter((f) => Object.entries(where).every(([k, v]) => ok(f.properties || {}, k, v)));
+    if (!fs_.length) {
+      const scope = where.admin ? all.filter((f) => ok(f.properties || {}, "admin", where.admin)) : all;
+      const names = [...new Set(scope.map((f) => f.properties?.name).filter(Boolean))].slice(0, 80);
+      throw new Error(`Không thấy ${JSON.stringify(where)} trong ${path.basename(file)}. Tên có sẵn: ${names.join(", ")}`);
+    }
+  }
   return fs_.map(rewind);
 }
 const unionBounds = (feats) => {
@@ -335,7 +350,7 @@ function renderMap(spec) {
   const reds = [];
   for (const r of spec.red || []) {
     let feats;
-    if (r.file) feats = readFeatures(path.resolve(r.file));
+    if (r.file) feats = readFeatures(path.resolve(r.file), r.where);
     else if (r.province && ds) { const i = ds.feats.findIndex((f) => strip(f.properties.name) === strip(r.province)); if (i < 0) throw new Error(`Không thấy "${r.province}"`); feats = [ds.feats[i]]; }
     else throw new Error("red cần file hoặc province");
     const d = D(FC(feats));
@@ -362,7 +377,7 @@ function renderMap(spec) {
 
   // sông
   for (const rv of spec.rivers || []) {
-    const feats = readFeatures(path.resolve(rv.file));
+    const feats = readFeatures(path.resolve(rv.file), rv.where);
     const d = D(FC(feats));
     if (!d) { warn(`sông "${rv.name}" nằm ngoài khung`); continue; }
     layers.push(`<path class="river" d="${d}"/>`);
