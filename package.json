@@ -1,0 +1,13 @@
+{
+  "name": "bantin-map-data",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dữ liệu và script dựng bản đồ cho bản tin",
+  "dependencies": {
+    "d3-geo": "^3.1.1",
+    "polylabel": "^2.1.0",
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1"
+  }
+}
