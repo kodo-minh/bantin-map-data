@@ -33,3 +33,19 @@ Thế giới: `type:"world"`.
 ## Việc script làm sẵn
 Khung và phép chiếu, nước giáp ranh (xám), tỉnh giáp ranh theo topology, đường biên đúng quy tắc 10.4, nhãn đặt bằng polylabel với hộp chữ nằm trọn vùng,
 nhãn đỏ sát vùng và đặt trước nhãn cam, vòng đỏ cho vùng cực nhỏ, chấm, sông, biển, chú giải, màu theo biến CSS (sáng/tối).
+
+## build_page.mjs (dựng trang bản tin)
+
+`node build_page.mjs news.json out.json page.html` (không cần npm install). `out.json` là kết quả của `render.mjs` (truyền `-` nếu không có bản đồ).
+
+`news.json`:
+```json
+{"kind":"sáng|tối","runAt":"7/12/2026 17:07 (giờ Tokyo)","desc":"mô tả ngắn",
+ "items":[{"group":1,"title":"...","priority":1,
+   "sources":[{"name":"VnExpress","time":"7/12 16:10","url":"https://..."}],
+   "summary":"5 câu (tin một báo)",
+   "common":"thông tin chung (tin gộp, thay cho summary)","extra":[{"src":"Tên báo","text":"bổ sung"}],
+   "maps":["id bản đồ trong spec.json"]}],
+ "footer":["dòng nguồn dữ liệu"],"checkLine":"Kiểm tra chạy thử: ..."}
+```
+`items` đã sắp theo nhóm (group 1-4: IT AI; Kinh tế - Tài chính; Xã hội; Khác) rồi theo giờ. Script tự đánh số, tạo thẻ ưu tiên, nút nhảy nhóm, khối giải thích thẻ, dòng báo thiếu tin, bố cục một cột tối. Bản đồ lỗi hoặc thiếu id thì bỏ bản đồ đó và ghi vào `warnings`.

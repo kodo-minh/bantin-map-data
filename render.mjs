@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// render.mjs - dựng bản đồ SVG 340x300 cho bản tin (tỉnh VN/JP, nước, hai bên xung đột, thế giới).
+// render.mjs - dựng bản đồ SVG 340x300 cho bản tin (chỉ chế độ tối) (tỉnh VN/JP, nước, hai bên xung đột, thế giới).
 // Cách dùng:  node render.mjs spec.json out.json [thư_mục_dữ_liệu]
 // Thư mục dữ liệu (mặc định: cạnh script) cần có vn34.geojson, jp47.geojson, countries-50m.json.
 // Đầu ra out.json: { css, maps:[{id, figure, svg, report}] }  (xem README.md để biết cú pháp spec)
@@ -37,10 +37,7 @@ const VN_NAMES = {
 };
 
 const CSS = `
-:root{--sea:#cfe6f5;--land:#ece6d6;--fc:#d3d6d0;--hl:#f4a340;--hl2:#3fb5a8;--hg:#C00000;--hgo:#C00000;--hgt:#C00000;--ring:#d7261e;--prov:#5f5848;--bd:#9b9482;--mk:#e8421a;--mkh:#ffffffcc;--river:#2f7fb8;--sea-t:#0d4a73;--sea-s:#ffffff}
-@media (prefers-color-scheme:dark){:root{--sea:#1c3a4d;--land:#5b5642;--fc:#343a3d;--hl:#c97a1c;--hl2:#2b8f84;--hg:#C00000;--hgo:#C00000;--hgt:#ff8f8f;--ring:#ff5a4a;--prov:#8d8574;--bd:#7d7766;--mk:#ff6a3d;--mkh:#ffffff40;--river:#6bb6e8;--sea-t:#d4efff;--sea-s:#07141c}}
-[data-theme=dark]{--sea:#1c3a4d;--land:#5b5642;--fc:#343a3d;--hl:#c97a1c;--hl2:#2b8f84;--hg:#C00000;--hgo:#C00000;--hgt:#ff8f8f;--ring:#ff5a4a;--prov:#8d8574;--bd:#7d7766;--mk:#ff6a3d;--mkh:#ffffff40;--river:#6bb6e8;--sea-t:#d4efff;--sea-s:#07141c}
-[data-theme=light]{--sea:#cfe6f5;--land:#ece6d6;--fc:#d3d6d0;--hl:#f4a340;--hl2:#3fb5a8;--hgt:#C00000;--ring:#d7261e;--prov:#5f5848;--bd:#9b9482;--mk:#e8421a;--mkh:#ffffffcc;--river:#2f7fb8;--sea-t:#0d4a73;--sea-s:#ffffff}
+:root{--sea:#1c3a4d;--land:#5b5642;--fc:#343a3d;--hl:#c97a1c;--hl2:#2b8f84;--hg:#C00000;--hgo:#C00000;--hgt:#ff8f8f;--ring:#ff5a4a;--prov:#8d8574;--bd:#7d7766;--mk:#ff6a3d;--mkh:#ffffff40;--river:#6bb6e8;--sea-t:#d4efff;--sea-s:#07141c}
 .map svg path,.map svg circle,.map svg line{vector-effect:non-scaling-stroke}
 .map .sea{fill:var(--sea)}
 .map .land{fill:var(--land);stroke:var(--bd);stroke-width:.8}
